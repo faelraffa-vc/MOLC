@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark O'Loughlin Construction Ltd | Building Your Dream Home, Together.</title>
+    <meta name="description" content="Building Your Dream Home, Together.">
+    <link rel="icon" href="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000081-30b0230b04/favicon-6.ico?ph=4e83887b0c" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --blue-50:#eff6ff;--blue-100:#dbeafe;--blue-200:#bfdbfe;--blue-300:#93c5fd;
+            --blue-400:#60a5fa;--blue-500:#3b82f6;--blue-600:#2563eb;--blue-700:#1d4ed8;
+            --blue-800:#1e40af;--blue-900:#1e3a8a;--blue-950:#0a1628;
+            --white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+            --gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;
+            --gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+        }
+        html{scroll-behavior:auto}
+        body{font-family:'Inter',sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+        .container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+        /* ===== LOADING LINE ===== */
+        .loading-line{position:fixed;top:0;left:0;width:100%;height:3px;z-index:9999;background:var(--blue-900)}
+        .loading-line::after{content:'';position:absolute;top:0;left:0;height:100%;width:30%;background:var(--blue-500);animation:loadSlide 1.4s ease-in-out infinite}
+        @keyframes loadSlide{0%{left:-30%}100%{left:100%}}
+
+        /* ===== HEADER ===== */
+        .header{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .5s cubic-bezier(.4,0,.2,1);padding:20px 0}
+        .header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 1px 40px rgba(0,0,0,.06);padding:10px 0}
+        .header-inner{display:flex;align-items:center;justify-content:space-between}
+        .header-left{display:flex;align-items:center;gap:20px}
+        .header-logo img{height:50px;width:auto;transition:all .5s;filter:brightness(0) invert(1)}
+        .header.scrolled .header-logo img{height:38px;filter:none}
+        .header-slogan{font-size:12px;color:rgba(255,255,255,.6);font-weight:400;letter-spacing:.04em;text-transform:uppercase;transition:color .5s}
+        .header.scrolled .header-slogan{color:var(--gray-400)}
+        .header-nav{display:flex;align-items:center;gap:32px}
+        .header-nav a{font-size:13px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:color .4s;position:relative;letter-spacing:.02em}
+        .header.scrolled .header-nav a{color:var(--gray-600)}
+        .header-nav a:hover{color:var(--white)}
+        .header.scrolled .header-nav a:hover{color:var(--blue-600)}
+        .header-nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue-400);transition:width .4s cubic-bezier(.4,0,.2,1)}
+        .header-nav a:hover::after{width:100%}
+        .header-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:var(--blue-600);color:var(--white);font-size:13px;font-weight:500;border-radius:50px;text-decoration:none;transition:all .4s;border:none;cursor:pointer;letter-spacing:.02em}
+        .header-cta:hover{background:var(--blue-700);transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.35)}
+
+        .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:1001}
+        .burger span{display:block;width:22px;height:2px;background:var(--white);transition:all .3s;border-radius:2px}
+        .header.scrolled .burger span{background:var(--gray-800)}
+        .burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .burger.active span:nth-child(2){opacity:0}
+        .burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+        .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);z-index:999;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .4s}
+        .mobile-menu.active{opacity:1;pointer-events:all}
+        .mobile-menu a{font-size:22px;font-weight:600;color:var(--gray-800);text-decoration:none;transition:color .3s}
+        .mobile-menu a:hover{color:var(--blue-600)}
+
+        /* ===== HERO ===== */
+        .hero{position:relative;min-height:100vh;overflow:hidden;background:var(--blue-950)}
+        .hero-sky{position:absolute;inset:0;z-index:1}
+        .hero-sky img{width:100%;height:100%;object-fit:cover;opacity:.4}
+        .hero-gradient{position:absolute;inset:0;z-index:2;
+            background:linear-gradient(180deg,
+                rgba(10,22,40,.6) 0%,
+                rgba(10,22,40,.3) 30%,
+                rgba(10,22,40,.15) 55%,
+                rgba(10,22,40,.5) 75%,
+                rgba(10,22,40,.95) 100%
+            );
+        }
+        .hero-clouds{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+        .cloud{position:absolute;bottom:-120px;will-change:transform;opacity:.35}
+        .cloud-1{left:5%;width:45%}
+        .cloud-2{left:40%;width:50%}
+        .cloud-3{right:-5%;width:35%}
+        .cloud img{width:100%;height:auto;filter:blur(2px)}
+        .hero-smoke{position:absolute;bottom:-200px;left:0;right:0;z-index:5;pointer-events:none;will-change:transform}
+        .hero-smoke img{width:100%;height:auto;opacity:.6}
+        .hero-content{position:relative;z-index:6;padding:160px 0 220px}
+        .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);border-radius:50px;color:var(--blue-300);font-size:12px;font-weight:500;margin-bottom:32px;backdrop-filter:blur(12px);letter-spacing:.04em;text-transform:uppercase}
+        .hero-badge i{width:14px;height:14px}
+        .hero h1{font-size:clamp(42px,6vw,76px);font-weight:700;color:var(--white);line-height:1.02;letter-spacing:-.04em;margin-bottom:28px;max-width:720px}
+        .hero-text{font-size:17px;color:rgba(255,255,255,.6);line-height:1.75;margin-bottom:44px;font-weight:300;max-width:560px}
+        .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+        .btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;background:var(--blue-600);color:var(--white);font-size:14px;font-weight:500;border-radius:50px;text-decoration:none;transition:all .4s;border:none;cursor:pointer;letter-spacing:.02em}
+        .btn-primary:hover{background:var(--blue-700);transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,99,235,.35)}
+        .btn-primary i{width:18px;height:18px}
+        .btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);font-size:14px;font-weight:500;border-radius:50px;text-decoration:none;transition:all .4s;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+        .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:var(--white)}
+        .btn-ghost i{width:18px;height:18px}
+
+        /* ===== OVERLAP ===== */
+        .hero-overlap{position:relative;z-index:10;margin-top:-140px;pointer-events:none}
+        .hero-overlap-smoke{position:relative;overflow:visible}
+        .hero-overlap-smoke img{width:100%;display:block;position:relative;z-index:2;margin-top:-2px}
+        .hero-overlap-bg{position:absolute;bottom:0;left:0;right:0;height:200px;background:var(--white);z-index:1}
+
+        /* ===== SECTION COMMON ===== */
+        .section{padding:100px 0;position:relative}
+        .section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--blue-600);margin-bottom:16px}
+        .section-label i{width:15px;height:15px}
+        .section-title{font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--gray-900);line-height:1.08;letter-spacing:-.025em;margin-bottom:20px}
+        .section-desc{font-size:16px;color:var(--gray-500);line-height:1.75;max-width:560px;font-weight:300}
+
+        /* ===== ABOUT ===== */
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+        .about-image{position:relative;border-radius:20px;overflow:hidden}
+        .about-image img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+        .about-image:hover img{transform:scale(1.04)}
+        .about-content{display:flex;flex-direction:column;gap:14px}
+
+        /* ===== SERVICES ===== */
+        .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+        .split-image{border-radius:20px;overflow:hidden}
+        .split-image img{width:100%;height:auto;display:block}
+        .split-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:14px}
+        .split-list li{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--gray-700);font-weight:400}
+        .split-list li i{width:20px;height:20px;color:var(--blue-600);flex-shrink:0}
+
+        .services-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px}
+        .svc-card{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;overflow:hidden;transition:all .5s cubic-bezier(.4,0,.2,1);cursor:default}
+        .svc-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(0,0,0,.07);border-color:var(--blue-200)}
+        .svc-card-inner{padding:36px}
+        .svc-icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--blue-50);border-radius:14px;color:var(--blue-600);margin-bottom:22px;transition:all .4s}
+        .svc-card:hover .svc-icon{background:var(--blue-600);color:var(--white)}
+        .svc-icon i{width:24px;height:24px}
+        .svc-card h3{font-size:18px;font-weight:600;color:var(--gray-900);margin-bottom:10px;letter-spacing:-.01em}
+        .svc-card p{font-size:14px;color:var(--gray-500);line-height:1.7}
+
+        /* ===== PROJECTS ===== */
+        .projects{background:var(--blue-950);color:var(--white);overflow:hidden}
+        .projects .section-label{color:var(--blue-400)}
+        .projects .section-title{color:var(--white)}
+        .projects .section-desc{color:rgba(255,255,255,.55)}
+        .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+        .proj-card{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/3}
+        .proj-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+        .proj-card:hover img{transform:scale(1.07)}
+        .proj-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,40,.92) 0%,rgba(10,22,40,.1) 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:background .5s}
+        .proj-card:hover .proj-overlay{background:linear-gradient(to top,rgba(10,22,40,.97) 0%,rgba(30,64,175,.2) 100%)}
+        .proj-tag{display:inline-block;padding:4px 12px;background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.3);color:var(--blue-300);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;border-radius:50px;margin-bottom:10px;width:fit-content}
+        .proj-overlay h3{font-size:15px;font-weight:600;color:var(--white);line-height:1.3}
+        .proj-cta{background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(30,64,175,.3));border:1px solid rgba(59,130,246,.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px;cursor:pointer;transition:all .4s;border-radius:18px;aspect-ratio:4/3}
+        .proj-cta:hover{background:linear-gradient(135deg,rgba(37,99,235,.5),rgba(30,64,175,.5));border-color:rgba(59,130,246,.4)}
+        .proj-cta-icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border-radius:50%;transition:all .4s}
+        .proj-cta:hover .proj-cta-icon{background:rgba(255,255,255,.2);transform:scale(1.1)}
+        .proj-cta-icon i{width:22px;height:22px;color:var(--white)}
+        .proj-cta h3{font-size:16px;font-weight:600;color:var(--white)}
+        .proj-cta p{font-size:12px;color:rgba(255,255,255,.5)}
+
+        /* ===== ALL PROJECTS PAGE ===== */
+        .projects-page{display:none;min-height:100vh;background:var(--white);padding-top:100px}
+        .projects-page.active{display:block}
+        .pp-header{text-align:center;padding:60px 0 48px;background:var(--gray-50)}
+        .pp-back{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--blue-600);text-decoration:none;margin-bottom:24px;transition:all .3s;cursor:pointer;background:none;border:none;font-family:inherit}
+        .pp-back:hover{color:var(--blue-800);gap:12px}
+        .pp-back i{width:16px;height:16px}
+        .pp-header h1{font-size:clamp(32px,5vw,52px);font-weight:700;color:var(--gray-900);letter-spacing:-.03em;margin-bottom:16px}
+        .pp-header p{font-size:16px;color:var(--gray-500);max-width:640px;margin:0 auto;line-height:1.7;font-weight:300}
+        .pp-list{padding:0 0 100px}
+        .pp-item{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--gray-200);transition:background .4s}
+        .pp-item:last-child{border-bottom:none}
+        .pp-item:hover{background:var(--gray-50)}
+        .pp-item-img{position:relative;overflow:hidden;aspect-ratio:16/10}
+        .pp-item-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.4,0,.2,1)}
+        .pp-item:hover .pp-item-img img{transform:scale(1.05)}
+        .pp-item-content{padding:48px 56px;display:flex;flex-direction:column;justify-content:center}
+        .pp-item-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--blue-50);border:1px solid var(--blue-200);color:var(--blue-600);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;border-radius:50px;width:fit-content;margin-bottom:20px}
+        .pp-item-tag i{width:13px;height:13px}
+        .pp-item-content h2{font-size:clamp(22px,3vw,32px);font-weight:700;color:var(--gray-900);letter-spacing:-.02em;margin-bottom:16px;line-height:1.15}
+        .pp-item-content p{font-size:15px;color:var(--gray-500);line-height:1.8;margin-bottom:12px;font-weight:300}
+        .pp-item-stats{display:flex;gap:32px;margin-top:20px;padding-top:20px;border-top:1px solid var(--gray-200)}
+        .pp-stat{display:flex;flex-direction:column;gap:2px}
+        .pp-stat span:first-child{font-size:22px;font-weight:700;color:var(--blue-600)}
+        .pp-stat span:last-child{font-size:11px;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+        .pp-item:nth-child(even){direction:rtl}
+        .pp-item:nth-child(even) > *{direction:ltr}
+
+        /* ===== CTA ===== */
+        .cta-section{background:linear-gradient(135deg,var(--blue-600) 0%,var(--blue-800) 100%);text-align:center;padding:100px 0;position:relative;overflow:hidden}
+        .cta-section::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:rgba(255,255,255,.04);border-radius:50%}
+        .cta-section::after{content:'';position:absolute;bottom:-40%;left:-10%;width:500px;height:500px;background:rgba(255,255,255,.03);border-radius:50%}
+        .cta-section .container{position:relative;z-index:1}
+        .cta-section h2{font-size:clamp(30px,4vw,48px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+        .cta-section p{font-size:17px;color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 40px;line-height:1.7}
+        .btn-white{display:inline-flex;align-items:center;gap:10px;padding:16px 38px;background:var(--white);color:var(--blue-700);font-size:15px;font-weight:600;border-radius:50px;text-decoration:none;transition:all .4s;border:none;cursor:pointer}
+        .btn-white:hover{background:var(--blue-50);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+        .btn-white i{width:18px;height:18px}
+
+        /* ===== CONTACT ===== */
+        .contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start;margin-top:48px}
+        .ci-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:28px}
+        .ci-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--blue-50);border-radius:12px;color:var(--blue-600);flex-shrink:0}
+        .ci-icon i{width:20px;height:20px}
+        .ci-item h4{font-size:15px;font-weight:600;color:var(--gray-900);margin-bottom:2px}
+        .ci-item p,.ci-item a{font-size:14px;color:var(--gray-500);text-decoration:none}
+        .ci-item a:hover{color:var(--blue-600)}
+        .contact-form{background:var(--white);border:1px solid var(--gray-200);border-radius:20px;padding:40px;box-shadow:0 4px 32px rgba(0,0,0,.04)}
+        .fg{margin-bottom:20px}
+        .fg label{display:block;font-size:13px;font-weight:500;color:var(--gray-700);margin-bottom:6px;letter-spacing:.02em}
+        .fg input,.fg textarea{width:100%;padding:13px 16px;border:1px solid var(--gray-200);border-radius:12px;font-size:14px;font-family:inherit;color:var(--gray-800);transition:all .3s;outline:none;background:var(--white)}
+        .fg input:focus,.fg textarea:focus{border-color:var(--blue-400);box-shadow:0 0 0 3px rgba(59,130,246,.08)}
+        .fg textarea{resize:vertical;min-height:120px}
+        .form-submit{width:100%;padding:15px 32px;background:var(--blue-600);color:var(--white);font-size:15px;font-weight:500;border:none;border-radius:50px;cursor:pointer;transition:all .4s;font-family:inherit;letter-spacing:.02em}
+        .form-submit:hover{background:var(--blue-700);box-shadow:0 8px 24px rgba(37,99,235,.3);transform:translateY(-1px)}
+
+        /* ===== FOOTER ===== */
+        .footer{background:var(--gray-900);color:rgba(255,255,255,.5);padding:48px 0 32px}
+        .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+        .footer-logo img{height:36px;filter:brightness(0) invert(1);opacity:.7}
+        .footer-copy{font-size:12px}
+        .footer-links{display:flex;gap:20px}
+        .footer-links a{font-size:12px;color:rgba(255,255,255,.35);text-decoration:none;transition:color .3s}
+        .footer-links a:hover{color:var(--blue-400)}
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up{opacity:0;transform:translateY(40px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+        .fade-up.visible{opacity:1;transform:translateY(0)}
+        .fade-up.d1{transition-delay:.1s}.fade-up.d2{transition-delay:.2s}.fade-up.d3{transition-delay:.3s}.fade-up.d4{transition-delay:.4s}.fade-up.d5{transition-delay:.5s}
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px){
+            .services-cards{grid-template-columns:repeat(2,1fr)}
+            .projects-grid{grid-template-columns:repeat(2,1fr)}
+            .about-grid,.split-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+            .pp-item{grid-template-columns:1fr}
+            .pp-item:nth-child(even){direction:ltr}
+            .pp-item-content{padding:32px}
+        }
+        @media(max-width:768px){
+            .header-nav,.header-cta,.header-slogan{display:none}
+            .burger{display:flex}
+            .hero{min-height:85vh}
+            .hero-content{padding:130px 0 200px}
+            .hero-overlap{margin-top:-100px}
+            .services-cards,.projects-grid{grid-template-columns:1fr}
+            .section{padding:72px 0}
+            .pp-item-stats{flex-wrap:wrap;gap:20px}
+            .pp-item-content{padding:24px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="loading-line" id="loadingLine"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu();goHome()">Home</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#our-work" onclick="closeMenu()">Our Work</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="#new-homes" onclick="closeMenu()">New Homes For Sale</a>
+    <a href="tel:+353874948500" class="btn-primary" style="margin-top:16px">
+        <i data-lucide="phone"></i> Call Us
+    </a>
+</div>
+
+<!-- Header -->
+<header class="header" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="#home" class="header-logo" onclick="goHome()">
+                    <img src="https://z-cdn-media.chatglm.cn/files/580548cd-67cb-408a-a13c-d1dceee747e2.png?auth_key=1883009257-f537833658ee487a9e04fa21411c4cc6-0-3da4d0eaeeb3c4164a7015f8ec6d9836" alt="MOLC">
+                </a>
+                <span class="header-slogan">Quality Homes for Life</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#home" onclick="goHome()">Home</a>
+                <a href="#services">Services</a>
+                <a href="#our-work">Our Work</a>
+                <a href="#contact">Contact</a>
+                <a href="#new-homes">New Homes For Sale</a>
+            </nav>
+            <a href="mailto:info@molc.ie?subject=Enquiry from Website" class="header-cta">Contact Us <i data-lucide="arrow-right"></i></a>
+            <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+
+<!-- ===== ALL PROJECTS PAGE (hidden by default) ===== -->
+<div class="projects-page" id="projectsPage">
+    <div class="pp-header">
+        <div class="container">
+            <button class="pp-back" onclick="goHome()"><i data-lucide="arrow-left"></i> Back to Home</button>
+            <h1>Our Portfolio</h1>
+            <p>Explore our complete portfolio of residential developments across County Clare and the Midwest region. Each project reflects our commitment to quality craftsmanship, thoughtful design, and delivering homes that families are proud to call their own.</p>
+        </div>
+    </div>
+    <div class="pp-list">
+        <div class="container">
+
+            <!-- Project 1 -->
+            <div class="pp-item fade-up">
+                <div class="pp-item-img">
+                    <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000074-4a4b54a4b7/IMAGE%20DRONE%2008.jpeg?ph=4e83887b0c" alt="Church Hill, Bunratty">
+                </div>
+                <div class="pp-item-content">
+                    <div class="pp-item-tag"><i data-lucide="building-2"></i> Residential Development</div>
+                    <h2>Church Hill, Bunratty</h2>
+                    <p>Situated in the picturesque village of Bunratty, this flagship development comprises 61 residential units designed to complement the area's rich architectural heritage. The scheme features a carefully considered mix of house types, each built to the highest standards with energy-efficient specifications, premium internal finishes, and landscaped communal areas. The development has been thoughtfully integrated into the surrounding landscape, offering residents a tranquil living environment while remaining conveniently located near Bunratty Castle, local amenities, and major transport corridors linking to Shannon and Limerick.</p>
+                    <div class="pp-item-stats">
+                        <div class="pp-stat"><span>61</span><span>Units</span></div>
+                        <div class="pp-stat"><span>Bunratty</span><span>Location</span></div>
+                        <div class="pp-stat"><span>A Rated</span><span>Ber Rating</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="pp-item fade-up">
+                <div class="pp-item-img">
+                    <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000034-a5946a5948/dji_fly_20250207_162114_0046_1739398101747_photo.jpeg?ph=4e83887b0c" alt="Lios Anama, Sixmilebridge">
+                </div>
+                <div class="pp-item-content">
+                    <div class="pp-item-tag"><i data-lucide="building-2"></i> Residential Development</div>
+                    <h2>Lios Anama, Sixmilebridge</h2>
+                    <p>Lios Anama represents a boutique residential development of 31 carefully designed homes in the thriving community of Sixmilebridge. Each dwelling has been architecturally designed to offer generous living spaces, modern open-plan layouts, and high-quality finishes throughout. The development emphasises community living with well-planned green spaces, pedestrian-friendly pathways, and a strong sense of place. Located within easy reach of schools, sporting facilities, and the village centre, Lios Anama provides an ideal setting for families seeking a balance of rural charm and modern convenience in one of Clare's most sought-after locations.</p>
+                    <div class="pp-item-stats">
+                        <div class="pp-stat"><span>31</span><span>Units</span></div>
+                        <div class="pp-stat"><span>Sixmilebridge</span><span>Location</span></div>
+                        <div class="pp-stat"><span>A Rated</span><span>Ber Rating</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="pp-item fade-up">
+                <div class="pp-item-img">
+                    <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000035-eecffeed02/dji_fly_20250207_114900_0062_1738928591280_photo.jpeg?ph=4e83887b0c" alt="Garran Pairc Nua, Ennis">
+                </div>
+                <div class="pp-item-content">
+                    <div class="pp-item-tag"><i data-lucide="building-2"></i> Residential Development</div>
+                    <h2>Garran Pairc Nua, Ennis</h2>
+                    <p>Located on the outskirts of Ennis, County Clare's capital town, Garran Pairc Nua is a substantial 39-unit residential development that delivers contemporary family living at scale. The scheme features a diverse range of house types designed to accommodate varying household needs, from first-time buyers to growing families. Each home benefits from superior thermal performance, modern kitchen and bathroom installations, and carefully considered external detailing. The development's strategic location provides residents with seamless access to Ennis town centre, educational institutions, healthcare facilities, and the broader transport network, making it an exceptionally well-connected place to call home.</p>
+                    <div class="pp-item-stats">
+                        <div class="pp-stat"><span>39</span><span>Units</span></div>
+                        <div class="pp-stat"><span>Ennis</span><span>Location</span></div>
+                        <div class="pp-stat"><span>A Rated</span><span>Ber Rating</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="pp-item fade-up">
+                <div class="pp-item-img">
+                    <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000051-9405294054/dji_fly_20241206_174728_0001_1733507185235_photo.jpeg?ph=4e83887b0c" alt="Brookview, Quin">
+                </div>
+                <div class="pp-item-content">
+                    <div class="pp-item-tag"><i data-lucide="building-2"></i> Residential Development</div>
+                    <h2>Brookview, Quin</h2>
+                    <p>Brookview is a thoughtfully crafted development of 36 housing units in the charming village of Quin, County Clare. Nestled in a landscape renowned for its natural beauty and historical significance — with Quin Abbey nearby — this development has been designed to harmonise with its rural surroundings while providing all the comforts of modern living. The homes feature spacious interiors, high-quality fixtures and fittings, and energy-efficient construction that meets current building regulations and beyond. Brookview offers residents an exceptional quality of life in a close-knit community setting, with easy access to Ennis, Shannon, and the wider Midwest region.</p>
+                    <div class="pp-item-stats">
+                        <div class="pp-stat"><span>36</span><span>Units</span></div>
+                        <div class="pp-stat"><span>Quin</span><span>Location</span></div>
+                        <div class="pp-stat"><span>A Rated</span><span>Ber Rating</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="pp-item fade-up">
+                <div class="pp-item-img">
+                    <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000076-dfe53dfe55/StationRd_Aerial_Final_01.jpeg?ph=4e83887b0c" alt="Elderberry Court, Sixmilebridge">
+                </div>
+                <div class="pp-item-content">
+                    <div class="pp-item-tag"><i data-lucide="building-2"></i> Residential Development</div>
+                    <h2>Elderberry Court, Sixmilebridge</h2>
+                    <p>Elderberry Court is our largest development to date, comprising 79 residential units on Station Road in Sixmilebridge. This landmark scheme represents a significant contribution to the housing stock of the Midwest region and demonstrates our capacity to deliver large-scale residential projects to the highest standards. The development features a master-planned layout with distinct character areas, dedicated pedestrian zones, ample green infrastructure, and carefully designed public realm spaces. Each home has been constructed with meticulous attention to detail, incorporating premium materials, advanced insulation systems, and modern mechanical and electrical installations. Elderberry Court stands as a testament to our ability to create thriving residential communities that enhance the built environment and deliver lasting value for homeowners.</p>
+                    <div class="pp-item-stats">
+                        <div class="pp-stat"><span>79</span><span>Units</span></div>
+                        <div class="pp-stat"><span>Sixmilebridge</span><span>Location</span></div>
+                        <div class="pp-stat"><span>A Rated</span><span>Ber Rating</span></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA at bottom of projects page -->
+    <section class="cta-section">
+        <div class="container fade-up">
+            <h2>Interested in Our Work?</h2>
+            <p>Whether you're looking for a new home or planning a development project, we'd love to hear from you.</p>
+            <a href="mailto:info@molc.ie?subject=Project Enquiry from Portfolio Page" class="btn-white"><i data-lucide="mail"></i> Email Us Directly</a>
+        </div>
+    </section>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main id="mainContent">
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <div class="hero-sky">
+        <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000068-6eaee6eaef/IMAGE%20001.jpeg?ph=4e83887b0c" alt="">
+    </div>
+    <div class="hero-gradient"></div>
+    <div class="hero-clouds" id="heroClouds">
+        <div class="cloud cloud-1" id="cloud1">
+            <svg viewBox="0 0 800 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="400" cy="180" rx="380" ry="100" fill="white" opacity=".15"/>
+                <ellipse cx="280" cy="160" rx="220" ry="80" fill="white" opacity=".12"/>
+                <ellipse cx="550" cy="170" rx="200" ry="70" fill="white" opacity=".1"/>
+                <ellipse cx="400" cy="140" rx="300" ry="90" fill="white" opacity=".08"/>
+            </svg>
+        </div>
+        <div class="cloud cloud-2" id="cloud2">
+            <svg viewBox="0 0 800 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="400" cy="160" rx="350" ry="90" fill="white" opacity=".12"/>
+                <ellipse cx="300" cy="140" rx="200" ry="70" fill="white" opacity=".1"/>
+                <ellipse cx="520" cy="150" rx="180" ry="65" fill="white" opacity=".08"/>
+            </svg>
+        </div>
+        <div class="cloud cloud-3" id="cloud3">
+            <svg viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="300" cy="150" rx="280" ry="85" fill="white" opacity=".1"/>
+                <ellipse cx="200" cy="130" rx="160" ry="60" fill="white" opacity=".08"/>
+            </svg>
+        </div>
+    </div>
+    <div class="hero-smoke" id="heroSmoke">
+        <svg viewBox="0 0 1920 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:300px;display:block">
+            <defs>
+                <linearGradient id="smokeG" x1="960" y1="0" x2="960" y2="400" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="white" stop-opacity="0"/>
+                    <stop offset="60%" stop-color="white" stop-opacity=".5"/>
+                    <stop offset="100%" stop-color="white" stop-opacity=".95"/>
+                </linearGradient>
+            </defs>
+            <path d="M0 0 Q240 60 480 30 Q720 0 960 40 Q1200 80 1440 20 Q1680 -20 1920 50 L1920 400 L0 400 Z" fill="url(#smokeG)"/>
+            <path d="M0 80 Q300 20 600 60 Q900 100 1200 40 Q1500 -10 1920 70 L1920 400 L0 400 Z" fill="white" opacity=".4"/>
+        </svg>
+    </div>
+    <div class="container">
+        <div class="hero-content" id="heroContent">
+            <div class="hero-badge">
+                <i data-lucide="home"></i>
+                Co. Clare &amp; Midwest
+            </div>
+            <h1>Building Your Dream Home, Together.</h1>
+            <p class="hero-text">Welcome to Mark O'Loughlin Construction Ltd, your trusted partner for all your residential construction needs in Co Clare. Our expertise and attention to detail ensure that your dream home becomes a reality.</p>
+            <div class="hero-actions">
+                <a href="mailto:info@molc.ie?subject=Enquiry from Website" class="btn-primary">Contact Us <i data-lucide="arrow-right"></i></a>
+                <a href="#services" class="btn-ghost">Our Services <i data-lucide="chevron-down"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Overlap -->
+<div class="hero-overlap">
+    <div class="hero-overlap-smoke">
+        <div class="hero-overlap-bg"></div>
+        <svg viewBox="0 0 1920 200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:140px;display:block;position:relative;z-index:2">
+            <path d="M0 0 Q480 80 960 40 Q1440 0 1920 60 L1920 200 L0 200 Z" fill="white"/>
+        </svg>
+    </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about" style="background:var(--white)">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image fade-up">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000025-3f1643f166/MOLC-2%20LOGO.png?ph=4e83887b0c" alt="MOLC Building Dream Homes">
+            </div>
+            <div class="about-content fade-up d1">
+                <div class="section-label"><i data-lucide="users"></i> About Us</div>
+                <h2 class="section-title">Building Dream Homes Together</h2>
+                <p class="section-desc">Mark O'Loughlin Construction Ltd is a premier residential construction company located in Clare and the Midwest, specialising in building high-quality homes for families. With years of experience and a dedicated team, we strive to provide exceptional craftsmanship and personalized service to our clients. Trust us to bring your dream home to life.</p>
+                <a href="mailto:info@molc.ie?subject=About Us Enquiry" class="btn-primary" style="width:fit-content;margin-top:8px">Get In Touch <i data-lucide="arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services" style="background:var(--gray-50)">
+    <div class="container">
+        <div class="split-grid">
+            <div class="fade-up">
+                <div class="section-label"><i data-lucide="wrench"></i> Our Services</div>
+                <h2 class="section-title">Expert Residential Construction Solutions</h2>
+                <p class="section-desc">Mark O'Loughlin Construction Ltd specialises in high-quality residential construction services in the Clare area. Our experienced team is dedicated to providing exceptional craftsmanship, attention to detail, and timely project completion. Whether you are building your dream home or renovating an existing property, we are committed to delivering exceptional results that exceed your expectations.</p>
+                <ul class="split-list">
+                    <li><i data-lucide="check-circle"></i> Custom Home Builds</li>
+                    <li><i data-lucide="check-circle"></i> Home Renovations</li>
+                    <li><i data-lucide="check-circle"></i> New Home Construction</li>
+                </ul>
+                <a href="mailto:info@molc.ie?subject=Services Enquiry" class="btn-primary" style="width:fit-content;margin-top:28px">All Services <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="split-image fade-up d1">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000072-d9d77d9d78/IMAGE%20009.jpeg?ph=4e83887b0c" alt="Construction">
+            </div>
+        </div>
+        <div class="services-cards">
+            <div class="svc-card fade-up d1">
+                <div class="svc-card-inner">
+                    <div class="svc-icon"><i data-lucide="home"></i></div>
+                    <h3>Custom Home Builds</h3>
+                    <p>We work closely with you to design and build a home that perfectly matches your vision, lifestyle and budget — from foundation to finish.</p>
+                </div>
+            </div>
+            <div class="svc-card fade-up d2">
+                <div class="svc-card-inner">
+                    <div class="svc-icon"><i data-lucide="hammer"></i></div>
+                    <h3>Home Renovations</h3>
+                    <p>Breathe new life into your existing property with our expert renovation services, preserving character while adding modern comfort and value.</p>
+                </div>
+            </div>
+            <div class="svc-card fade-up d3">
+                <div class="svc-card-inner">
+                    <div class="svc-icon"><i data-lucide="building-2"></i></div>
+                    <h3>New Home Construction</h3>
+                    <p>Building brand new dwellings from the ground up, including foundation, framing and finishing — quality homes on time and on budget.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== OUR WORK ===== -->
+<section class="section projects" id="our-work">
+    <div class="container">
+        <div class="fade-up" style="max-width:560px">
+            <div class="section-label"><i data-lucide="image"></i> Our Work</div>
+            <h2 class="section-title">Building Beautiful Homes</h2>
+            <p class="section-desc">Mark O'Loughlin Construction Ltd specialises in building custom homes and residential developments in the Mid West region. With over 10 years of experience in the construction industry, we are committed to delivering high-quality, personalised homes that exceed our clients' expectations. From start to finish, we prioritise communication and attention to detail to ensure a seamless building process.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="proj-card fade-up d1">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000074-4a4b54a4b7/IMAGE%20DRONE%2008.jpeg?ph=4e83887b0c" alt="Church Hill Bunratty">
+                <div class="proj-overlay">
+                    <span class="proj-tag">61 Residential Units</span>
+                    <h3>Church Hill, Bunratty</h3>
+                </div>
+            </div>
+            <div class="proj-card fade-up d2">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000034-a5946a5948/dji_fly_20250207_162114_0046_1739398101747_photo.jpeg?ph=4e83887b0c" alt="Lios Anama">
+                <div class="proj-overlay">
+                    <span class="proj-tag">31 Residential Units</span>
+                    <h3>Lios Anama, Sixmilebridge</h3>
+                </div>
+            </div>
+            <div class="proj-card fade-up d3">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000035-eecffeed02/dji_fly_20250207_114900_0062_1738928591280_photo.jpeg?ph=4e83887b0c" alt="Garran Pairc Nua">
+                <div class="proj-overlay">
+                    <span class="proj-tag">39 Residential Units</span>
+                    <h3>Garran Pairc Nua, Ennis</h3>
+                </div>
+            </div>
+            <div class="proj-card fade-up d1">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000051-9405294054/dji_fly_20241206_174728_0001_1733507185235_photo.jpeg?ph=4e83887b0c" alt="Brookview Quin">
+                <div class="proj-overlay">
+                    <span class="proj-tag">36 Housing Units</span>
+                    <h3>Brookview, Quin</h3>
+                </div>
+            </div>
+            <div class="proj-card fade-up d2">
+                <img src="https://4e83887b0c.clvaw-cdnwnd.com/9086cfa8ec520f6e407ca35dbe2842fb/200000076-dfe53dfe55/StationRd_Aerial_Final_01.jpeg?ph=4e83887b0c" alt="Elderberry Court">
+                <div class="proj-overlay">
+                    <span class="proj-tag">79 Residential Units</span>
+                    <h3>Elderberry Court, Sixmilebridge</h3>
+                </div>
+            </div>
+            <div class="proj-cta fade-up d3" onclick="openProjectsPage()">
+                <div class="proj-cta-icon"><i data-lucide="arrow-right"></i></div>
+                <h3>View All Projects</h3>
+                <p>See our complete portfolio</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== NEW HOMES CTA ===== -->
+<section class="cta-section" id="new-homes">
+    <div class="container fade-up">
+        <h2>New Homes For Sale</h2>
+        <p>Explore our current range of newly built homes available for purchase in the Clare and Midwest region.</p>
+        <a href="mailto:info@molc.ie?subject=New Homes For Sale Enquiry" class="btn-white"><i data-lucide="mail"></i> Enquire Now</a>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="fade-up" style="text-align:center;max-width:600px;margin:0 auto">
+            <div class="section-label" style="justify-content:center"><i data-lucide="mail"></i> Get In Touch</div>
+            <h2 class="section-title">Contact</h2>
+            <p class="section-desc" style="margin:0 auto">Thank you for considering Mark O'Loughlin Construction Ltd for your residential building needs. Our team specializes in constructing high-quality, custom homes in the Ennis area. With years of experience and a commitment to excellence, we pride ourselves on delivering exceptional results and exceeding our clients' expectations.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="fade-up d1">
+                <div class="ci-item">
+                    <div class="ci-icon"><i data-lucide="map-pin"></i></div>
+                    <div><h4>Mark O'Loughlin Construction Ltd</h4><p>Ennis, Co. Clare</p></div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon"><i data-lucide="phone"></i></div>
+                    <div><h4>Phone</h4><p><a href="tel:+353874948500">353-87-4948500</a></p></div>
+                </div>
+                <div class="ci-item">
+                    <div class="ci-icon"><i data-lucide="mail"></i></div>
+                    <div><h4>Email</h4><p><a href="mailto:info@molc.ie">info@molc.ie</a></p></div>
+                </div>
+            </div>
+            <div class="contact-form fade-up d2">
+                <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="fg"><label for="fullName">Full Name *</label><input type="text" id="fullName" required placeholder="Your full name"></div>
+                    <div class="fg"><label for="email">Email *</label><input type="email" id="email" required placeholder="your@email.com"></div>
+                    <div class="fg"><label for="message">Message *</label><textarea id="message" required placeholder="Tell us about your project..."></textarea></div>
+                    <button type="submit" class="form-submit">Send Email</button>
+                </form>
+                <div id="formSuccess" style="display:none;text-align:center;padding:48px 20px">
+                    <div style="width:64px;height:64px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:var(--blue-50);border-radius:50%"><i data-lucide="check" style="width:32px;height:32px;color:var(--blue-600)"></i></div>
+                    <h3 style="font-size:20px;font-weight:600;color:var(--gray-900);margin-bottom:8px">Opening Your Email Client...</h3>
+                    <p style="font-size:14px;color:var(--gray-500)">If your email client didn't open, you can also email us directly at <a href="mailto:info@molc.ie" style="color:var(--blue-600);text-decoration:underline">info@molc.ie</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <a href="#home" class="footer-logo" onclick="goHome()"><img src="https://z-cdn-media.chatglm.cn/files/580548cd-67cb-408a-a13c-d1dceee747e2.png?auth_key=1883009257-f537833658ee487a9e04fa21411c4cc6-0-3da4d0eaeeb3c4164a7015f8ec6d9836" alt="MOLC"></a>
+            <div class="footer-links"><a href="#">Cookies</a><a href="#">Images provided by Pexels</a></div>
+            <div class="footer-copy">&copy; 2025 Mark O'Loughlin Construction Ltd</div>
+        </div>
+    </div>
+</footer>
+
+<script>
+lucide.createIcons();
+
+// ===== LOADING =====
+window.addEventListener('load',()=>{
+    const ll=document.getElementById('loadingLine');
+    setTimeout(()=>{ll.style.opacity='0';setTimeout(()=>ll.remove(),500)},1400);
+});
+
+// ===== HEADER SCROLL =====
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>60)},{passive:true});
+
+// ===== BURGER =====
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('active');mm.classList.toggle('active');document.body.style.overflow=mm.classList.contains('active')?'hidden':''});
+function closeMenu(){burger.classList.remove('active');mm.classList.remove('active');document.body.style.overflow=''}
+
+// ===== PAGE NAVIGATION =====
+function openProjectsPage(){
+    document.getElementById('mainContent').style.display='none';
+    document.getElementById('footer').style.display='none';
+    const pp=document.getElementById('projectsPage');
+    pp.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    // Re-observe animations
+    setTimeout(()=>{
+        pp.querySelectorAll('.fade-up').forEach(el=>{
+            el.classList.remove('visible');
+            obs.observe(el);
+        });
+    },100);
+}
+
+function goHome(){
+    document.getElementById('projectsPage').classList.remove('active');
+    document.getElementById('mainContent').style.display='block';
+    document.getElementById('footer').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+    // Re-observe main animations
+    setTimeout(()=>{
+        document.querySelectorAll('#mainContent .fade-up').forEach(el=>{
+            if(!el.classList.contains('visible')){
+                obs.observe(el);
+            }
+        });
+    },100);
+}
+
+// ===== PARALLAX ENGINE =====
+const heroSmoke=document.getElementById('heroSmoke');
+const heroContent=document.getElementById('heroContent');
+const cloud1=document.getElementById('cloud1');
+const cloud2=document.getElementById('cloud2');
+const cloud3=document.getElementById('cloud3');
+const heroEl=document.querySelector('.hero');
+
+let ticking=false;
+window.addEventListener('scroll',()=>{
+    if(!ticking){
+        requestAnimationFrame(()=>{
+            const scrollY=window.scrollY;
+            const heroH=heroEl.offsetHeight;
+
+            if(scrollY < heroH + 300){
+                const progress=Math.min(scrollY/heroH,1);
+
+                // Smoke RISES UP
+                const smokeY=-scrollY * 0.6;
+                heroSmoke.style.transform='translateY('+smokeY+'px)';
+                heroSmoke.style.opacity=Math.min(progress * 2, 0.8);
+
+                // Clouds RISE at different speeds
+                cloud1.style.transform='translateY('+(-scrollY*0.8)+'px) translateX('+(Math.sin(scrollY*0.002)*20)+'px)';
+                cloud2.style.transform='translateY('+(-scrollY*0.55)+'px) translateX('+(Math.cos(scrollY*0.0015)*30)+'px)';
+                cloud3.style.transform='translateY('+(-scrollY*0.7)+'px) translateX('+(Math.sin(scrollY*0.003)*15)+'px)';
+
+                // Content fades out
+                const contentOpacity=1 - progress * 1.5;
+                const contentY=scrollY * 0.25;
+                heroContent.style.opacity=Math.max(contentOpacity,0);
+                heroContent.style.transform='translateY('+contentY+'px)';
+            }
+
+            ticking=false;
+        });
+        ticking=true;
+    }
+},{passive:true});
+
+// ===== SCROLL ANIMATIONS =====
+const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{root:null,rootMargin:'0px 0px -50px 0px',threshold:0.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// ===== SMOOTH SCROLL (only for main content links) =====
+document.querySelectorAll('#mainContent a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+        // Don't intercept if it calls goHome
+        if(this.getAttribute('onclick')) return;
+        e.preventDefault();
+        const href=this.getAttribute('href');
+        if(href==='#home'){goHome();return;}
+        const t=document.querySelector(href);
+        if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-header.offsetHeight,behavior:'smooth'});
+    });
+});
+
+// ===== FORM → EMAIL =====
+function handleFormSubmit(e){
+    e.preventDefault();
+    const name=document.getElementById('fullName').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const message=document.getElementById('message').value.trim();
+
+    const subject=encodeURIComponent('Website Enquiry from ' + name);
+    const body=encodeURIComponent(
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n\n' +
+        'Message:\n' + message
+    );
+
+    // Open email client
+    window.location.href='mailto:info@molc.ie?subject=' + subject + '&body=' + body;
+
+    // Show success message
+    document.getElementById('contactForm').style.display='none';
+    const s=document.getElementById('formSuccess');
+    s.style.display='block';
+    lucide.createIcons();
+}
+</script>
+</body>
+</html>
